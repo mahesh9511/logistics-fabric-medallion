@@ -25,3 +25,6 @@ id_ed25519*
 
 !data/sample/*.csv
 !data/schemas/*
+
+!data/sample/*.csv
+!data/schemas/*

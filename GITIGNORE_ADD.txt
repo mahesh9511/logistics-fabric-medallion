@@ -1,3 +1,0 @@
-# Append these lines to the END of your existing .gitignore (do not replace it):
-!data/sample/*.csv
-!data/schemas/*
