@@ -1,0 +1,24 @@
+name: validate
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install nbformat
+      - name: Notebooks valid, no outputs, no workspace IDs
+        run: |
+          python - <<'PY'
+          import glob, re, sys, nbformat
+          bad = 0
+          for p in glob.glob("notebooks/*.ipynb"):
+              nb = nbformat.read(p, as_version=4); nbformat.validate(nb)
+              if any(c.cell_type == "code" and c.outputs for c in nb.cells): print("outputs in", p); bad = 1
+              if "dependencies" in nb.metadata: print("lakehouse IDs in", p); bad = 1
+          guid = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+          for p in glob.glob("pipeline/*.json") + glob.glob("notebooks/*.ipynb"):
+              if guid.search(open(p).read()): print("GUID in", p); bad = 1
+          sys.exit(bad)
+          PY
