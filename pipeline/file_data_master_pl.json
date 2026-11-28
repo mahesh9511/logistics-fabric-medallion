@@ -1,0 +1,95 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "name": "Load_Bronze",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "notebookId": "<notebook-id-10_load_bronze>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {
+            "masterPipelineRunID": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Bronze_To_Silver",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Load_Bronze",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "notebookId": "<notebook-id-11_bronze_to_silver>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {
+            "masterPipelineRunID": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "Silver_To_Gold",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "Bronze_To_Silver",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.12:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 120,
+          "secureInput": false,
+          "secureOutput": false
+        },
+        "typeProperties": {
+          "notebookId": "<notebook-id-12_silver_to_gold>",
+          "workspaceId": "<workspace-id>",
+          "parameters": {
+            "masterPipelineRunID": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+-- Run in Warehouse DW (Fabric). Order: 01 -> 02 -> 03 -> 04
+-- Schema CONFIGURATION must exist first:  CREATE SCHEMA CONFIGURATION;
+
+CREATE TABLE CONFIGURATION.OBJECTS_CONFIGURATION_TABLE
+(
+    ID INT,
+    OBJECT_NAME VARCHAR(255),
+    SOURCE_SCHEMA VARCHAR(255),
+    INCREMENTAL_COLUMN VARCHAR(255),
+    FOLDER_PATH VARCHAR(255),
+    FILE_NAME VARCHAR(255),
+    IS_RUN INT,
+    IS_FULL_LOAD INT,
+    LAST_SUCCESSFUL_RUN DATETIME2(6),
+    ADDED_BY VARCHAR(100),
+    ADDED_ON DATETIME2(6)
+);
+
+INSERT INTO CONFIGURATION.OBJECTS_CONFIGURATION_TABLE VALUES
+(1,'Account',  'dbo','SystemModstamp','Files/Raw/in/Account',  'Account',  1,1,CURRENT_TIMESTAMP,'System',CURRENT_TIMESTAMP),
+(2,'Equipment','dbo','SystemModstamp','Files/Raw/in/Equipment','Equipment',1,1,CURRENT_TIMESTAMP,'System',CURRENT_TIMESTAMP);
+
+CREATE TABLE CONFIGURATION.pipeline_run_status
+(
+    id INT NULL,
+    pipeline_name VARCHAR(200) NULL,
+    is_last_run_completed INT NULL,
+    added_by VARCHAR(100) NULL,
+    added_on DATETIME2(6) NULL
+);
+
+INSERT INTO CONFIGURATION.pipeline_run_status VALUES (1,'file_data_master_pl',1,'System',CURRENT_TIMESTAMP);
