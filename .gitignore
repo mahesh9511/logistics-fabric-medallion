@@ -22,3 +22,6 @@ Thumbs.db
 id_rsa*
 id_ed25519*
 *.pub
+
+!data/sample/*.csv
+!data/schemas/*
